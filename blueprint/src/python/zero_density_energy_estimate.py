@@ -12,102 +12,18 @@ from fractions import Fraction as frac
 from functions import Affine, Interval, RationalFunction as RF
 from hypotheses import Hypothesis, Hypothesis_Set
 from numbers import Number
+from zero_density_base import Zero_Density_Estimate_Base
 from polytope import Polytope
 from reference import Reference
 from region import Region
 
-class Zero_Density_Energy_Estimate:
+class Zero_Density_Energy_Estimate(Zero_Density_Estimate_Base):
 
     """
-    Class representing a zero-density energy estimate
-
-    For now, this is identical to the Zero_Density_Estimate class
-    TODO: set up an inheritance structure for these classes
+    Class representing a zero-density energy estimate.
     """
 
-    def __init__(self, expr: str, interval: Interval):
-        """
-        Parameters
-        ----------
-        expr : str
-            An expression that represents a function of x.
-        interval : Interval
-            The Interval object representing the range of validity of the
-            bound.
-        """
-        if not isinstance(expr, str):
-            raise ValueError("Parameter expr must be of type string")
-        if not isinstance(interval, Interval):
-            raise ValueError("Parameter interval must be of type Interval")
-        self.expr = expr
-        self.interval = interval
-
-        # Do not compute this yet
-        self.bound = None
-
-    def __repr__(self):
-        """
-        Returns a string representation of the zero density energy estimate.
-        """
-        return f"A*(x) \\leq {self.expr} on {self.interval}"
-
-    def _ensure_bound_is_computed(self):
-        """
-        Internal method to ensure that the self.bound object is computed
-        (by default, this bound is not computed at instantiation time).
-        """
-        if self.bound is None:
-            self.bound = RF.parse(self.expr)
-
-    def at(self, sigma: Number) -> Number:
-        """
-        Computes the zero-density energy estimate at a particular value of sigma.
-
-        Parameters
-        ----------
-        sigma : Number
-            The value of sigma to evaluate the bound on A^*(\\sigma).
-
-        Returns
-        -------
-        Number
-            The value of the bound on A^*(\\sigma).
-        """
-        if not self.interval.contains(sigma):
-            raise ValueError(f'Sigma value {sigma} is out of bounds {self.interval}')
-
-        self._ensure_bound_is_computed()
-        return self.bound.at(sigma)
-
-    # -------------------------------------------------------------------------
-    # Static methods
-
-    def from_rational_func(
-            rf: RF,
-            interval: Interval
-        ) -> 'Zero_Density_Energy_Estimate':
-        """
-        Constructs an instance of Zero_Density_Energy_Estimate from a bound on
-        A^*(\\sigma) represented as a RationalFunction and a domain for \\sigma.
-
-        Parameters
-        ----------
-        rf : RationalFunction
-            A univariate function of sigma representing the bound on A^*(\\sigma).
-        interval : Interval
-            The interval of \\sigma on which the bound holds.
-
-        Returns
-        -------
-        Zero_Density_Energy_Estimate
-            A object representing a bound on A^*(\\sigma) on a range of \\sigma.
-        """
-        if not isinstance(rf, RF):
-            raise ValueError("Parameter rf must be of type RationalFunction")
-
-        zde = Zero_Density_Energy_Estimate(str(rf), interval)
-        zde.bound = rf
-        return zde
+    symbol = "A*"
 
 #############################################################################
 

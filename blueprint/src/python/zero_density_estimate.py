@@ -15,6 +15,7 @@ import large_values as lv
 import math
 import matplotlib.pyplot as plt
 import numpy as np
+from zero_density_base import Zero_Density_Estimate_Base
 from polytope import Polytope
 from reference import Reference
 from region import Region
@@ -22,7 +23,7 @@ import scipy
 import numbers
 import zeta_large_values as zlv
 
-class Zero_Density_Estimate:
+class Zero_Density_Estimate(Zero_Density_Estimate_Base):
 
     """
     Object representing an estimate on A(\\sigma) represented as a RationalFunction
@@ -49,53 +50,7 @@ class Zero_Density_Estimate:
 
     """
 
-    def __init__(self, expr, interval):
-
-        """
-        Constructor
-
-        Parameters
-        ----------
-        expr : str
-            A function of x representing the zero-density bound A(sigma) <= f(sigma).
-        interval : Interval
-            The range of validity of the zero-density estimate.
-        """
-        if not isinstance(expr, str):
-            raise ValueError("Parameter expr must be of type string")
-        if not isinstance(interval, Interval):
-            raise ValueError("Parameter interval must be of type Interval")
-        self.expr = expr
-        self.interval = interval
-
-        # Do not compute this yet
-        self.bound = None
-
-    def __repr__(self):
-        return f"A(x) \\leq {self.expr} on {self.interval}"
-
-    def _ensure_bound_is_computed(self):
-        if self.bound is None:
-            self.bound = RF.parse(self.expr)
-
-    # Computes the zero-density estimate at a particular value of sigma
-    def at(self, sigma):
-        if not self.interval.contains(sigma):
-            raise ValueError(f'Sigma value {sigma} is out of bounds {self.interval}')
-
-        self._ensure_bound_is_computed()
-        return self.bound.at(sigma)
-
-    # -------------------------------------------------------------------------
-    # Static methods
-
-    def from_rational_func(rf: RF, interval: Interval) -> 'Zero_Density_Estimate':
-        if not isinstance(rf, RF):
-            raise ValueError("Parameter rf must be of type RationalFunction")
-
-        zde = Zero_Density_Estimate(str(rf), interval)
-        zde.bound = rf
-        return zde
+    symbol = "A"
 
 ###############################################################################
 
